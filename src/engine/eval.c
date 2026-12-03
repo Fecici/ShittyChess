@@ -4,23 +4,21 @@
 int evaluateBoard(Board* b) {
     // for now, just a simple material count. positive for white, negative for black. this is not a good eval, but it serves as a placeholder for now.
 
-    int eval = 0;  // int for faster eval
+    int white = 0;
 
-    int black_flip = 1;
-    int offset = 0;
-
-    if (isBlackToMove(b->gamestate)) {
-        black_flip = -1;
-        offset = 6;
-    }
-
-    // piece values
+    int black = 0;
 
     for (int i = 0; i < 6; i++) {
-        uint64_t bitboard = b->bitboards[i + offset];
-        long val = black_flip * __builtin_popcountll(bitboard) * victim_value[i];
-        eval += val;
+        Bitboard bitboard = b->bitboards[i];
+        int value = __builtin_popcountll(bitboard) * victim_value[i];
+        white += value;
     }
 
-    return eval;
+    for (int i = 0; i < 6; i++) {
+        Bitboard bitboard = b->bitboards[i + 6];
+        int value = __builtin_popcountll(bitboard) * victim_value[i];
+        black += value;
+    }
+
+    return white - black;
 }
