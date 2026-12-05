@@ -26,6 +26,7 @@ typedef uint32_t Gamestate;
 typedef uint64_t Undo64;
 typedef uint64_t Bitboard;
 
+
 static const uint64_t UNDO_moveMask = 0x00000000FFFFFFFF;  // the last-played move
 static const uint64_t UNDO_gsMask   = 0xFFFFFFFF00000000;  // the gamestate before the move is played
 
@@ -290,6 +291,7 @@ static const int victim_value[6] = {100, 320, 330, 500, 900, 2000000000}; // P, 
 
 // debug
 extern const char* testFens[];
+extern char* const startFen;
 extern int sizeOfTestFens;
 
 #define DEBUG 1

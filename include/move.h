@@ -13,6 +13,12 @@ static inline Piece getPieceOnSquare(Board* b, Square sq) {
     return b->pieces[sq];
 }
 
+static inline int getCount(Move* m) {
+    int i = 0;
+    while(m[i]) i++;
+    return i;
+}
+
 Move getMoveFromAlgebra(Board* b, char* moveStr);
 Move getMoveFromNotation(Board* b, char* moveStr);
 Move getMoveFromSquare(Board* b, Square src, Square dst, uint8_t promo);

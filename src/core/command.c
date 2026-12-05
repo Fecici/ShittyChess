@@ -376,6 +376,12 @@ int cmd_fen(int argc, char** argv) {
             return 0;
         }
 
+        if (strncmp(argv[i], "-s", 2) == 0 || (strncmp(argv[i], "--start", 7) == 0)) {
+            loadFromFen(game->board, startFen);
+            printBoard(game->board);
+            return 0;
+        }
+
         if (strncmp(argv[i], "-n", 2) == 0) {
             if (i + 1 >= argc) {
                 fprintf(stderr, "Error: -n option requires a number as argument\n");

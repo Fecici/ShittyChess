@@ -58,11 +58,19 @@ Game* initGame(char* fen, Player white, Player black, GameType gt) {
 }
 
 // terminal functions
-bool checkTermination(Board* b) {
+bool checkTermination(Board* b, Move* movelist) {
 
-    (void) b;
+    Colour blackToMove = isBlackToMove(b->gamestate);
 
-    return false;
+    int count = getCount(movelist);
+    if (count) return false;
+
+    if (kingInCheck(b, blackToMove)) 
+        handleCheckmate(b, blackToMove);
+
+    handleStalemate(b);
+
+    return true;
 }
 
 void handleStalemate(Board* b) {
@@ -71,10 +79,15 @@ void handleStalemate(Board* b) {
     printf("Stalemate: 0.5 -- 0.5.\n");
     exit(0);  // new game maybe another time (make this function return a bool i guess)
 }
-void handleCheckmate(Board* b) {
+void handleCheckmate(Board* b, Colour blackToMove) {
 
-    int white = 0;
+    int white = 1;
     int black = 0;
+
+    if (!blackToMove) {
+        black = 1;
+        white = 0;
+    }
 
     // get gamestate then print w or b
 
@@ -98,7 +111,7 @@ void cliMainLoop(Game* g, void (*performCommand)(Board* b)) {
     int argc = 0;
     char* argv[MAX_ARG];
 
-    bool terminationDebug = false;
+    bool terminationDebug = true;
 
     printBoard(game->board);
 
@@ -106,11 +119,25 @@ void cliMainLoop(Game* g, void (*performCommand)(Board* b)) {
 
     while (true) {
 
-        if (terminationDebug) (checkTermination(game->board));
+        if (terminationDebug) {
+
+            Move m[MAX_MOVES] = {0};
+            generate_moves(game->board, m);
+            checkTermination(game->board, m);
+        }
 
         if (playingEngine && isBlackToMove(game->board->gamestate)) {
             cmd_engine(1, (char**) 0);
             Move mv = getEngineMove(game->board, 5);
+
+            if (!mv && terminationDebug) {
+                
+                Move m[MAX_MOVES] = {0};
+                generate_moves(game->board, m);
+                checkTermination(game->board, m);
+
+            }
+
             makeMove(game->board, mv);
             printBoard(game->board);
             continue;

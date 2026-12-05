@@ -22,4 +22,7 @@ const char* testFens[] = {
     "8/8/2k5/5q2/5n2/8/5K2/8 b - - 0 1"
 };
 
+
+char* const startFen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
 int sizeOfTestFens = sizeof(testFens) / sizeof(testFens[0]);

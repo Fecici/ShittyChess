@@ -88,11 +88,11 @@ Move getEngineMove(Board* b, int depth) {
 
     int i = 0;
 
-    printf("curr beginning move: %d, %ull\n", i, bestMove);
+    //printf("curr beginning move: %d, %ull\n", i, bestMove);
 
     while (move_list[i] != NULL_MOVE) {
 
-        printf("%d\n", i);
+        //printf("%d\n", i);
 
         Move move = move_list[i++];
         Undo64 undo = createUndo64(move, b->gamestate);
@@ -103,7 +103,7 @@ Move getEngineMove(Board* b, int depth) {
         performUndo(b, undo);
         
         if (score > current_best) {
-            printf("bestmove updated: %d, %ull\n", i, move);
+            //printf("bestmove updated: %d, %ull\n", i, move);
             current_best = score;
             bestMove = move;
         }

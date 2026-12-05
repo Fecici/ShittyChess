@@ -34,9 +34,9 @@ typedef struct Game {
 
 Game* initGame(char* fen, Player white, Player black, GameType gt);  // init all, setup history, ui, etc.
 
-bool checkTermination(Board* b);
+bool checkTermination(Board* b, Move*);
 void handleStalemate(Board* b);
-void handleCheckmate(Board* b);
+void handleCheckmate(Board* b, Colour);
 
 void cliMainLoop(Game* game, void (*performCommand)(Board* b));
 Move getMove(Board* b, Player player);  // ignore this, use the cli cmd instead get_move

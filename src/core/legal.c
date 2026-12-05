@@ -21,7 +21,8 @@ uint64_t opponentAttacks(Board* b, Colour blackToMove) {
     return enemyTargets;
 }
 
-bool kingInCheck(Board* b, Colour blackToMove, uint64_t enemyTargets) {
+bool kingInCheck(Board* b, Colour blackToMove) {
+    Bitboard enemyTargets = opponentAttacks(b, blackToMove);
     uint64_t kingBitboard = b->bitboards[(blackToMove == WHITE) ? iWK : iBK];
 
     return kingBitboard & enemyTargets;
@@ -80,8 +81,7 @@ bool isLegalMove(Board* b, Move move) {
 
     // check if the king is in check after the move
     // needs to be done again
-    enemyTargets = opponentAttacks(b, blackToMove);
-    if (kingInCheck(b, blackToMove ? BLACK : WHITE, enemyTargets)) {
+    if (kingInCheck(b, blackToMove ? BLACK : WHITE)) {
         // revert the move
         performUndo(b, undo);
         return false;
