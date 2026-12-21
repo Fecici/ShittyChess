@@ -47,7 +47,7 @@ int piecePositionScore(Board* b) {
 
             uint64_t mask = bitboard & -bitboard;
             bitboard &= bitboard - 1;
-            Square src = (Square) __builtin_ctzll(mask);  // get square
+            Square src = (Square) 56 ^ (Square) __builtin_ctzll(mask);  // get square (curr tables are upside down for me)
 
             mg_white += mg_heatmaps[i][src];
             eg_white += eg_heatmaps[i][src];
@@ -65,7 +65,7 @@ int piecePositionScore(Board* b) {
 
             uint64_t mask = bitboard & -bitboard;
             bitboard &= bitboard - 1;
-            Square src = (Square) 56 ^ (Square) __builtin_ctzll(mask);  // get square flipped (63 ^ 56 = 7)
+            Square src = (Square) __builtin_ctzll(mask);  // get square flipped (63 ^ 56 = 7)
 
             mg_black += mg_heatmaps[i][src];
             eg_black += eg_heatmaps[i][src];

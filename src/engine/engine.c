@@ -1,5 +1,49 @@
 #include "engine.h"
 
+int quiescenceSearch(int alpha, int beta, Board* b) {
+
+    // TODO: implement later
+    return evaluateBoard(b);
+}
+
+int negaAlphaBeta(int alpha, int beta, int depth, Board* b) {
+
+    if (depth == 0) {
+        return quiescenceSearch(alpha, beta, b);
+    }
+
+    int bestScore = INT_MIN;
+
+    Move move_list[MAX_MOVES] = {0};
+    generate_moves(b, move_list);
+
+    int i = 0;
+    while (move_list[i] != NULL_MOVE) {
+
+        Move move = move_list[i++];
+        Undo64 undo = createUndo64(move, b->gamestate);
+
+        makeMove(b, move);
+        int score = -negaAlphaBeta(-beta, -alpha, depth - 1, b);        
+        performUndo(b, undo);
+
+        if (score > bestScore) {
+            bestScore = score;
+
+            if (score > alpha) {
+                // alpha acts like max in minimax
+                alpha = score;
+            }
+        }
+
+        if (score >= beta) {
+            return bestScore;  // fail soft beta-cutoff
+        }
+    }
+
+    return bestScore;
+
+}
 
 int alphaBetaMax(int alpha, int beta, int depth, Board* b) {
 
@@ -99,7 +143,7 @@ Move getEngineMove(Board* b, int depth) {
 
         
         makeMove(b, move);
-        int score = alphaBetaMax(INT_MIN, INT_MAX, depth, b);
+        int score = negaAlphaBeta(INT_MIN, INT_MAX, depth, b);
         performUndo(b, undo);
         
         if (score > current_best) {

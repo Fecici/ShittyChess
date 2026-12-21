@@ -1,6 +1,7 @@
 CC = gcc
 CFLAGS = -std=c99 -Wall -Wextra -Wshadow -Wconversion -Iinclude
-DEBUGFLAGS = -g -O0 -DDEBUG
+DEBUGFLAGS = -DDEBUG
+NOPTIMIZED = -g -O0
 OPTIMIZED = -O3 -DNDEBUG
 SANITIZE = -fsanitize=address,undefined
 
@@ -26,11 +27,15 @@ SRC = \
 OUT = shittychess.exe
 DOUT = DEBUG_shittychess.exe
 
-all: debug
+all: no-optimize
+
+no-optimize:
+	$(CC) $(CFLAGS) $(NOPTIMIZED) $(SRC) -o $(OUT)
 
 debug:
-	$(CC) $(CFLAGS) $(DEBUGFLAGS) $(SRC) -o $(OUT)
+	$(CC) $(CFLAGS) $(DEBUGFLAGS) $(NOPTIMIZED) $(SRC) -o $(OUT)
 
+# this has a linking bug for some reason
 optimized:
 	$(CC) $(CFLAGS) $(OPTIMIZED) $(SANITIZE) $(SRC) -o $(OUT)
 

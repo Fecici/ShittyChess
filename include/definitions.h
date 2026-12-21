@@ -294,6 +294,6 @@ extern const char* testFens[];
 extern char* const startFen;
 extern int sizeOfTestFens;
 
-#define DEBUG 1
+// #define DEBUG 0
 
 #endif
