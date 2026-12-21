@@ -19,7 +19,7 @@ int evaluateBoard(Board* b) {
     printf("Total eval score: %d\n", eval);
     #endif
 
-    return eval * perspective;
+    return eval * perspective;  // why tf does engine play Ka6 when i add perspective what the fuck man
     
 }
 
