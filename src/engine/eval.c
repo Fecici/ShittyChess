@@ -2,6 +2,8 @@
 
 
 int evaluateBoard(Board* b) {
+
+    int perspective = isBlackToMove(b->gamestate) ? -1 : 1;
     // for now, just a simple material count. positive for white, negative for black. this is not a good eval, but it serves as a placeholder for now.
     int eval = 0;
 
@@ -17,7 +19,7 @@ int evaluateBoard(Board* b) {
     printf("Total eval score: %d\n", eval);
     #endif
 
-    return eval;
+    return eval * perspective;
     
 }
 
