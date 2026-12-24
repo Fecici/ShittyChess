@@ -12,7 +12,7 @@ int negaAlphaBeta(int alpha, int beta, int depth, Board* b) {
         return quiescenceSearch(alpha, beta, b);
     }
 
-    int bestScore = INT_MIN;
+    int bestScore = SCORE_LOWER;
 
     Move move_list[MAX_MOVES] = {0};
     generate_moves(b, move_list);
@@ -41,6 +41,13 @@ int negaAlphaBeta(int alpha, int beta, int depth, Board* b) {
         }
     }
 
+    // there are no moves, need to check termination conds
+    if (!i) {
+        // TODO: check termination
+        TerminalState state = kingInCheck(b, getColourToMove(b->gamestate)) ? CHECKMATE : STALEMATE;  // get state
+        checkmateOrStalemateScore(state, !isBlackToMove(b->gamestate), &bestScore);
+    } 
+    
     return bestScore;
 
 }
@@ -53,7 +60,7 @@ int alphaBetaMax(int alpha, int beta, int depth, Board* b) {
 
     Move move_list[MAX_MOVES] = {0};
     generate_moves(b, move_list);
-    int current_best = INT_MIN;
+    int current_best = SCORE_LOWER;
 
     int i = 0;
     while (move_list[i] != NULL_MOVE) {
@@ -91,7 +98,7 @@ int alphaBetaMin(int alpha, int beta, int depth, Board* b) {
 
     Move move_list[MAX_MOVES] = {0};
     generate_moves(b, move_list);
-    int current_best = INT_MAX;
+    int current_best = SCORE_UPPER;
 
     int i = 0;
     while (move_list[i] != NULL_MOVE) {
@@ -122,7 +129,7 @@ int alphaBetaMin(int alpha, int beta, int depth, Board* b) {
 
 Move getEngineMove(Board* b, int depth) {
     
-    int current_best = INT_MIN;
+    int current_best = SCORE_LOWER;
 
     Move move_list[MAX_MOVES] = {0};
 
@@ -143,7 +150,7 @@ Move getEngineMove(Board* b, int depth) {
 
         
         makeMove(b, move);
-        int score = negaAlphaBeta(INT_MIN, INT_MAX, depth, b);
+        int score = -negaAlphaBeta(SCORE_LOWER, SCORE_UPPER, depth, b);  // negate this because its now OTHER's turn
         performUndo(b, undo);
         
         if (score > current_best) {

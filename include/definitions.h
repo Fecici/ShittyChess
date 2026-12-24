@@ -16,6 +16,12 @@
 #define MAX_DEPTH 256
 #define MAX_MOVES 256  // max from starting pos is 218
 
+// eval scores:
+// save the last bits for checkmates
+#define SCORE_UPPER 0x00FFFFFF
+#define SCORE_LOWER -SCORE_UPPER
+#define SCORE_CHECKMATE 0x0FFFFFFF
+
 // promo needs 3 bits instead of 2, since the third will represent whether or not a promo actually happened
 //                                        v----- double pawn push (need more bits? no we have what we need)
 // Move specification:      R R R R | R K D C | C C C E | E E E E | E P P P | T T T T | T T S S | S S S S

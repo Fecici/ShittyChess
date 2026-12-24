@@ -1,11 +1,15 @@
 #include "eval.h"
-
+#include "legal.h"
 
 int evaluateBoard(Board* b) {
 
     int perspective = isBlackToMove(b->gamestate) ? -1 : 1;
-    // for now, just a simple material count. positive for white, negative for black. this is not a good eval, but it serves as a placeholder for now.
     int eval = 0;
+
+    // sets eval and overrides other scores
+    if (isCheckmateOrStalemate(b, &eval)) {
+        return eval * perspective;  // TODO: complete this and figure out semantics of this - ie, do i apply perspective here?
+    }
 
     // difference in piece scores
     eval += pieceDifference(b);
@@ -19,8 +23,47 @@ int evaluateBoard(Board* b) {
     printf("Total eval score: %d\n", eval);
     #endif
 
-    return eval * perspective;  // why tf does engine play Ka6 when i add perspective what the fuck man
+    return eval * perspective;
     
+}
+
+void checkmateOrStalemateScore(TerminalState state, bool isWhiteToMove, int* eval) {
+
+    if (state == CHECKMATE) {
+        
+        if (isWhiteToMove) {
+            // white is getting mated, very bad score for white
+            *eval = SCORE_LOWER;
+            return;
+        }
+
+        *eval = SCORE_UPPER;
+        return;
+
+    }
+
+    *eval = 0;
+    return;
+}
+
+bool isCheckmateOrStalemate(Board* b, int* eval) {
+
+    // check ____mate, and return true
+
+    Move list[MAX_MOVES] = {0};
+    generate_moves(b, list);
+    
+    if (list[0]) return false;
+
+    TerminalState state = kingInCheck(b, getColourToMove(b->gamestate)) ? CHECKMATE : STALEMATE;  // TODO: get terminal state
+    bool isWhiteToMove = !isBlackToMove(b->gamestate);
+
+    if (state) {
+        checkmateOrStalemateScore(state, isWhiteToMove, eval);
+        return true;
+    }
+
+    return false;
 }
 
 int piecePositionScore(Board* b) {
@@ -74,6 +117,8 @@ int piecePositionScore(Board* b) {
 
         }
     }
+
+    if (mg_phase > MAX_PHASE) mg_phase = MAX_PHASE;
 
     int eg_phase = MAX_PHASE - mg_phase;  // interpolate between them like a vectorspace line segment kind of thing
 

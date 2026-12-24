@@ -127,7 +127,6 @@ void cliMainLoop(Game* g, void (*performCommand)(Board* b)) {
         }
 
         if (playingEngine && isBlackToMove(game->board->gamestate)) {
-            cmd_engine(1, (char**) 0);
             Move mv = getEngineMove(game->board, 5);
 
             if (!mv && terminationDebug) {
@@ -138,7 +137,12 @@ void cliMainLoop(Game* g, void (*performCommand)(Board* b)) {
 
             }
 
+            // save undo to stack
+            Undo64 undo = createUndo64(mv, game->board->gamestate);
+            pushUndo64ToStack(game->board, undo);
+
             makeMove(game->board, mv);
+            printMove(mv);
             printBoard(game->board);
             continue;
         }

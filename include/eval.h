@@ -6,10 +6,15 @@
 #include "bitUtils.h"
 #include "move.h"
 
+
+typedef enum {NOMATE, CHECKMATE, STALEMATE} TerminalState;
+
 // i declare these up hear so i dont need to worry about the ordering of the functions in the c file
 int evaluateBoard(Board* b);
 int pieceDifference(Board* b);
 int piecePositionScore(Board* b);
+void checkmateOrStalemateScore(TerminalState state, bool isWhiteToMove, int* eval);
+bool isCheckmateOrStalemate(Board* b, int* eval);
 
 static int mg_pawn_table[64] = {
       0,   0,   0,   0,   0,   0,  0,   0,
@@ -164,7 +169,6 @@ static int* eg_heatmaps[6] = {
 };
 
 static int phaseMarkers[6] = {0, 1, 1, 2, 4, 0};
-
 
 // maxphase = (2 + 2 + 4 + 4) + (2 + 2 + 4 + 4) = 12 + 12 = 24 (= white pieces + black pieces)
 #define MAX_PHASE 24  // stole it form the chess wiki

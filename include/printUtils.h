@@ -33,6 +33,8 @@ void printEval(Board* b);  // eval will be written somewhere else, this is a pri
 void printAttacksFromSquare(Board* b, Square sq);
 void printPinsBitboards(Board* b);
 void printCheckersBitboards(Board* b);
+void printMove(Move move);
+void printMoveDetails(Move move);
 
 static const char* const squareChar[64] = {
     "a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1",

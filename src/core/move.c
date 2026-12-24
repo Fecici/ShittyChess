@@ -127,21 +127,6 @@ bool DEBUG_algebraicNotationTests() {
     return allPassed;
 }
 
-void printMove(Move move) {
-    // debug
-
-    printf("Move: %x\n", move);
-    printf("Src: %d\n", getSrc(move));
-    printf("Dst: %d\n", getDst(move));
-    printf("Promotion: %d\n", getPromotion(move));
-    printf("En Passant: %d\n", getEnPassant(move));
-    printf("Castled: %d\n", isCastled(move));
-    printf("Captured Piece: %d\n", getCapturedPiece(move));
-    printf("Captured Piece Type: %d\n", getCapturedType(move));
-    printf("Captured Piece Colour: %d\n", getCapturedColour(move));
-
-}
-
 Move getMoveFromSquare(Board* b, Square src, Square dst, uint8_t promo) {
     Move m = NULL_MOVE;
     setSrc(&m, src);

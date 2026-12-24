@@ -60,6 +60,24 @@ void printHistory(Undo64* undoStack, unsigned int ply) {
     }
 }
 
+void printMove(Move move) {
+    printf("%s -> %s\n", squareChar[getSrc(move)], squareChar[getDst(move)]);
+}
+
+void printMoveDetails(Move move) {
+    // debug
+
+    printf("Move: %x\n", move);
+    printf("Src: %d\n", getSrc(move));
+    printf("Dst: %d\n", getDst(move));
+    printf("Promotion: %d\n", getPromotion(move));
+    printf("En Passant: %d\n", getEnPassant(move));
+    printf("Castled: %d\n", isCastled(move));
+    printf("Captured Piece: %d\n", getCapturedPiece(move));
+    printf("Captured Piece Type: %d\n", getCapturedType(move));
+    printf("Captured Piece Colour: %d\n", getCapturedColour(move));
+
+}
 
 void printGameState(Board* b, bool makeSquare) {
 
