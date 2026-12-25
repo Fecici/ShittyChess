@@ -18,9 +18,9 @@
 
 // eval scores:
 // save the last bits for checkmates
-#define SCORE_UPPER 0x00FFFFFF
+#define SCORE_UPPER ((INT_MAX / 2) + (INT_MAX / 4))
 #define SCORE_LOWER -SCORE_UPPER
-#define SCORE_CHECKMATE 0x0FFFFFFF
+#define SCORE_CHECKMATE -(INT_MAX / 2)
 
 // promo needs 3 bits instead of 2, since the third will represent whether or not a promo actually happened
 //                                        v----- double pawn push (need more bits? no we have what we need)
@@ -293,7 +293,7 @@ static const uint64_t squareBitboards[64] = {
 };
 
 
-static const int victim_value[6] = {100, 320, 330, 500, 900, 2000000000}; // P, N, B, R, Q, K
+static const int victim_value[6] = {100, 320, 330, 500, 900, 0}; // P, N, B, R, Q, K
 
 // debug
 extern const char* testFens[];

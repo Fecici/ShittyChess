@@ -335,7 +335,7 @@ int cmd_resign(int argc, char** argv) {
     // -e print eval
     for (int i = 1; i < argc; i++) {
         if (strncmp(argv[i], "-e", 2) == 0) {
-            int ev = evaluateBoard(game->board);
+            int ev = evaluateBoard(game->board, 0);
             printf("Evaluation: %d\n", ev);
         }
     }

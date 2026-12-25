@@ -1,43 +1,43 @@
 #include "eval.h"
 #include "legal.h"
 
-int evaluateBoard(Board* b) {
+int evaluateBoard(Board* b, int plyFromRoot) {
 
-    int perspective = isBlackToMove(b->gamestate) ? -1 : 1;
     int eval = 0;
-
+    
     // sets eval and overrides other scores
-    if (isCheckmateOrStalemate(b, &eval)) {
-        return eval * perspective;  // TODO: complete this and figure out semantics of this - ie, do i apply perspective here?
-    }
+    if (isCheckmateOrStalemate(b, &eval, plyFromRoot)) {
 
+        // earlier mates scored higher (otherwise we are dependent on the moveorder)
+        return eval;  // TODO: complete this and figure out semantics of this - ie, do i apply perspective here?
+    }
+    
     // difference in piece scores
     eval += pieceDifference(b);
-
+    
     // difference in piece positioning (agnostic)
     eval += piecePositionScore(b);  // would need to update the phase counter by some metric
-
-
+    
+    
     #ifdef DEBUG
-
+    
     printf("Total eval score: %d\n", eval);
     #endif
-
+    
+    int perspective = isBlackToMove(b->gamestate) ? -1 : 1;
     return eval * perspective;
     
 }
 
-void checkmateOrStalemateScore(TerminalState state, bool isWhiteToMove, int* eval) {
+void checkmateOrStalemateScore(TerminalState state, int* eval, int plyFromRoot) {
 
+    // if it is X turn to play and the position is mate, it is bad for X
+    // if X is white or black, both must return BAD (lower score)
+    // the parity flipping in the search function is what makes this work
+    // for either colour
     if (state == CHECKMATE) {
-        
-        if (isWhiteToMove) {
-            // white is getting mated, very bad score for white
-            *eval = SCORE_LOWER;
-            return;
-        }
 
-        *eval = SCORE_UPPER;
+        *eval = SCORE_CHECKMATE - plyFromRoot;
         return;
 
     }
@@ -46,7 +46,7 @@ void checkmateOrStalemateScore(TerminalState state, bool isWhiteToMove, int* eva
     return;
 }
 
-bool isCheckmateOrStalemate(Board* b, int* eval) {
+bool isCheckmateOrStalemate(Board* b, int* eval, int depth) {
 
     // check ____mate, and return true
 
@@ -56,10 +56,9 @@ bool isCheckmateOrStalemate(Board* b, int* eval) {
     if (list[0]) return false;
 
     TerminalState state = kingInCheck(b, getColourToMove(b->gamestate)) ? CHECKMATE : STALEMATE;  // TODO: get terminal state
-    bool isWhiteToMove = !isBlackToMove(b->gamestate);
 
     if (state) {
-        checkmateOrStalemateScore(state, isWhiteToMove, eval);
+        checkmateOrStalemateScore(state, eval, depth);
         return true;
     }
 

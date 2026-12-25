@@ -1,15 +1,15 @@
 #include "engine.h"
 
-int quiescenceSearch(int alpha, int beta, Board* b) {
+int quiescenceSearch(int alpha, int beta, Board* b, int depthFromRoot) {
 
     // TODO: implement later
-    return evaluateBoard(b);
+    return evaluateBoard(b, depthFromRoot);
 }
 
 int negaAlphaBeta(int alpha, int beta, int depth, Board* b) {
 
     if (depth == 0) {
-        return quiescenceSearch(alpha, beta, b);
+        return quiescenceSearch(alpha, beta, b, depth);
     }
 
     int bestScore = SCORE_LOWER;
@@ -45,7 +45,7 @@ int negaAlphaBeta(int alpha, int beta, int depth, Board* b) {
     if (!i) {
         // TODO: check termination
         TerminalState state = kingInCheck(b, getColourToMove(b->gamestate)) ? CHECKMATE : STALEMATE;  // get state
-        checkmateOrStalemateScore(state, !isBlackToMove(b->gamestate), &bestScore);
+        checkmateOrStalemateScore(state, &bestScore, depth);
     } 
     
     return bestScore;
@@ -55,7 +55,7 @@ int negaAlphaBeta(int alpha, int beta, int depth, Board* b) {
 int alphaBetaMax(int alpha, int beta, int depth, Board* b) {
 
     if (depth == 0) {
-        return evaluateBoard(b);
+        return evaluateBoard(b, depth);
     }
 
     Move move_list[MAX_MOVES] = {0};
@@ -93,7 +93,7 @@ int alphaBetaMax(int alpha, int beta, int depth, Board* b) {
 int alphaBetaMin(int alpha, int beta, int depth, Board* b) {
 
     if (depth == 0) {
-        return -evaluateBoard(b);
+        return -evaluateBoard(b, depth);
     }
 
     Move move_list[MAX_MOVES] = {0};

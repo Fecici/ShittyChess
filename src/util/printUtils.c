@@ -96,7 +96,7 @@ void printGameState(Board* b, bool makeSquare) {
         canWhiteCastleLong(b->gamestate) ? 1 : 0
     );
 
-    printf("Evaluation: %d\n", evaluateBoard(b));
+    printf("Evaluation: %d\n", evaluateBoard(b, 0));
     for (int i = 31; i >= 0; i--) {
         uint32_t k = ((uint32_t)1 << i);
         if (k & (uint32_t) b->gamestate) printf("1");
@@ -208,7 +208,7 @@ void printBitBoard(uint64_t bitboard, char* name, bool makeSquare) {
 }
 
 void printEval(Board* b) {
-    int eval = evaluateBoard(b);
+    int eval = evaluateBoard(b, 0);
     printf("Evaluation: %d\n", eval);
 }
 

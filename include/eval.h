@@ -10,11 +10,11 @@
 typedef enum {NOMATE, CHECKMATE, STALEMATE} TerminalState;
 
 // i declare these up hear so i dont need to worry about the ordering of the functions in the c file
-int evaluateBoard(Board* b);
+int evaluateBoard(Board* b, int depth);
 int pieceDifference(Board* b);
 int piecePositionScore(Board* b);
-void checkmateOrStalemateScore(TerminalState state, bool isWhiteToMove, int* eval);
-bool isCheckmateOrStalemate(Board* b, int* eval);
+void checkmateOrStalemateScore(TerminalState state, int* eval, int depth);
+bool isCheckmateOrStalemate(Board* b, int* eval, int depth);
 
 static int mg_pawn_table[64] = {
       0,   0,   0,   0,   0,   0,  0,   0,
