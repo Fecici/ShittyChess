@@ -19,7 +19,7 @@
 // eval scores:
 // save the last bits for checkmates
 #define SCORE_UPPER ((INT_MAX / 2) + (INT_MAX / 4))
-#define SCORE_LOWER -SCORE_UPPER
+#define SCORE_LOWER -SCORE_UPPER  // acts like -infinity
 #define SCORE_CHECKMATE -(INT_MAX / 2)
 
 // promo needs 3 bits instead of 2, since the third will represent whether or not a promo actually happened
